@@ -1,0 +1,28 @@
+{
+  "description": "Before a compaction, asks the summary to keep what a summary usually loses; after it, lists the skills loaded last with their current files, to read in full the one the work goes on with.",
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/restore.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/restore.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

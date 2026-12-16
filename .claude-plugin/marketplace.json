@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-skill-restore",
+  "description": "Keeps a long Claude Code session usable through a context compaction: the summary keeps what gets lost, and the skills in use are read again from their current files.",
+  "owner": {
+    "name": "ilkruglov"
+  },
+  "plugins": [
+    {
+      "name": "skill-restore",
+      "source": "./plugins/skill-restore",
+      "description": "Two hooks around a context compaction: before it, the summary is asked to keep exact commands, long materials, unchecked work, open questions and the user's corrections; after it, the skills loaded last are listed with their current files to read in full.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

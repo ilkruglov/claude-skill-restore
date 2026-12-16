@@ -1,0 +1,12 @@
+{
+  "name": "skill-restore",
+  "version": "0.1.0",
+  "description": "Two hooks around a context compaction: before it, the summary is asked to keep exact commands, long materials, unchecked work, open questions and the user's corrections; after it, the skills loaded last are listed with their current files to read in full.",
+  "author": {
+    "name": "ilkruglov"
+  },
+  "homepage": "https://github.com/ilkruglov/claude-skill-restore",
+  "repository": "https://github.com/ilkruglov/claude-skill-restore",
+  "license": "MIT",
+  "keywords": ["compaction", "context", "skills", "hooks"]
+}
