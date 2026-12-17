@@ -7,8 +7,9 @@ compaction. It has no skills of its own: two hooks and one script.
   commands, long materials, what was done and not checked, what waits on the user, the user's standing corrections.
   With the user's own `/compact <instructions>` it prints nothing.
 - After a compaction (`SessionStart`, source `compact`) it reads the session log and lists up to five skills loaded
-  last, each with the path of its current file - the installed version - so that the agent reads in full the one the
-  work goes on with.
+  last, each with the path of its current file - the installed version - so that the agent reads in full, before its
+  next step, the ones the work in hand uses: those the plan or the summary names and those for the kind of work it is
+  about to do.
 
 The pair for Codex is `codex-skill-restore`, a separate repository.
 
@@ -18,8 +19,9 @@ The pair for Codex is `codex-skill-restore`, a separate repository.
   `hooks/hooks.json`, `scripts/restore.py` (the only code; standard library, Python 3.12+).
 - `.claude-plugin/marketplace.json` - the marketplace `claude-skill-restore` with this one plugin.
 - `tests/` - pytest; the hook runs as a subprocess on made-up events and session logs.
-- `docs/README.md` - the index of the documents; `docs/decisions.md` - read it before changing what the plugin is
-  named, what it restores or which files it knows.
+- `docs/README.md` - the index of the documents; `docs/decisions.md` - the owner's local decision log, kept out of git
+  (`.gitignore`): where it exists, read it before changing what the plugin is named, what it restores or which files
+  it knows.
 
 ## Run and check
 

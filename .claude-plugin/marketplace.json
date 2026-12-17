@@ -10,7 +10,7 @@
       "name": "skill-restore",
       "source": "./plugins/skill-restore",
       "description": "Two hooks around a context compaction: before it, the summary is asked to keep exact commands, long materials, unchecked work, open questions and the user's corrections; after it, the skills loaded last are listed with their current files to read in full.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity"
     }
   ]

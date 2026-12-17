@@ -5,8 +5,8 @@
 - SessionStart after a compaction: what it prints is added to the context. After a compaction Claude Code brings back
   the text of a skill cut at about 19,900 characters, from the folder it was loaded from - which may hold an older
   version of its plugin - or not at all, and which of these it does cannot be told from the session's log. The hook
-  reads the log and lists the skills loaded last with their current files, to read in full the one the work goes on
-  with.
+  reads the log and lists the skills loaded last with their current files, to read in full, before the next step,
+  the ones the work in hand uses.
 
 The script only reads files and never fails the session: a line of the log or a skill it cannot read it leaves out,
 and on any other problem it prints nothing.
@@ -26,10 +26,11 @@ MAX_SKILLS = 5  # the skills loaded last, newest first: older ones are likely do
 LOADED = "Base directory for this skill: "  # the first line of a skill's text in a session log of Claude Code
 SKILLS_INTRO = (
     "Skills loaded in this session, newest first. After the compaction their text in your context may be missing, cut "
-    "short or from an older version than the file below. Before you go on with work that follows one of them, read its "
-    "file in full with Read; skip a skill this work no longer uses. Reading is not a new run of the skill: go on from "
-    "where the work stands, and take paths inside the file as relative to its folder. Do not call the Skill tool for "
-    "this: it may answer that the skill is already loaded and give no text."
+    "short or from an older version than the file below, and a summary that says you read one does not bring its text "
+    "back. Before your next step, read in full with Read the file of each skill below that the plan or the summary "
+    "names for the work in hand, and of each skill below for the kind of work you are about to do. Reading is not a "
+    "new run of the skill: go on from where the work stands, and take paths inside the file as relative to its folder. "
+    "Do not call the Skill tool for this: it may answer that the skill is already loaded and give no text."
 )
 SUMMARY = """In the summary, also keep the following, each under its own heading; write "none" where there is nothing:
 - Exact commands: the full command lines that produced results still in use (builds, renders, exports, deploys) \

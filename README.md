@@ -8,7 +8,8 @@ summary; the plugin keeps two things from getting lost in it:
 - **What a summary blurs.** Before a compaction it asks the summary to keep five things under their own headings:
   exact commands, long materials, what was done and not checked, what waits on you, and your standing corrections.
 - **The skills in use.** After a compaction it lists the skills loaded last, each with the path of its current file,
-  and asks the agent to read in full the one the work goes on with.
+  and asks the agent to read in full, before its next step, the ones the work in hand uses: those the plan or the
+  summary names and those for the kind of work it is about to do.
 
 For example: you load a review skill of 34,000 characters, work for hours, and the session is compacted. Claude Code
 brings the skill's text back cut at about 19,900 characters, from the folder it was loaded from - which may hold an
@@ -28,7 +29,7 @@ claude plugin install skill-restore@claude-skill-restore
 ```
 
 The plugin is named `skill-restore`: Claude Code keeps plugin names that start with `claude-` for Anthropic's own.
-Hooks are fixed when a session starts, so sessions already open get the plugin after a restart.
+Sessions already open get the plugin after `/reload-plugins` or a restart.
 
 ## Try it
 
@@ -67,11 +68,13 @@ How the list of skills is made:
 
 - With your own instructions in `/compact <instructions>` the `PreCompact` hook prints nothing: yours come first.
 - The list appears only after a compaction, not on a new or resumed session.
-- The hook names files; it does not put their text into the context. The agent reads the one it needs.
+- The hook names files; it does not put their text into the context, and it does not check that the agent read
+  them. Which skills the work in hand uses the agent decides itself: a skill the plan names wrongly may be left unread.
 - It knows nothing about plans, handoff files or reviews: those belong to the plugins that write them. Several
   plugins may hook the same events - their outputs are added together (checked on 2.1.348).
-- [duck-factory](https://github.com/ilkruglov/duck_factory) 0.6.7 and 0.6.8 print the same list and the same request
-  themselves. With one of them installed both come twice, which is harmless.
+- [duck-factory](https://github.com/ilkruglov/duck_factory) 0.6.7 and 0.6.8 print the same list themselves, with an
+  older request that lets the agent skip a skill it takes for unused. With one of them installed the agent may get both
+  requests: update duck-factory to 0.6.9 or later.
 - The script only reads files and calls no model. A line of the log or a skill it cannot read it leaves out; on any
   other problem it prints nothing. Not handled: a record of plugins nested hundreds of thousands deep or replaced by
   a named pipe, and output to a full device.

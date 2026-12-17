@@ -1,5 +1,6 @@
 .tmp/
 docs/plans/
+docs/decisions.md
 __pycache__/
 .pytest_cache/
 .ruff_cache/

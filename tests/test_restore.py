@@ -159,11 +159,18 @@ def test_after_a_compaction_the_hook_lists_the_skills_loaded_last_with_their_cur
     for words in (
         INTRO,
         "may be missing, cut short or from an older version than the file below",
-        "read its file in full with Read; skip a skill this work no longer uses",
+        "a summary that says you read one does not bring its text back",
+        (
+            "Before your next step, read in full with Read the file of each skill below that the plan or the summary "
+            "names for the work in hand, and of each skill below for the kind of work you are about to do"
+        ),
         "Reading is not a new run of the skill: go on from where the work stands",
         "Do not call the Skill tool for this",
     ):
         assert words in shown, words
+    # The request offers no way out like "skip a skill this work no longer uses": an agent filed a skill under it and
+    # left it unread. Only the request is checked: a path below it may hold any word.
+    assert "skip" not in shown[: shown.index("- my-notes:")].lower()
     for source in ("startup", "resume", "clear"):  # only a compaction loses the text of a skill
         assert after_compaction(tmp_path, home, session, source=source) == "", source
 

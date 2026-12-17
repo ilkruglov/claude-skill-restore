@@ -1,5 +1,5 @@
 {
-  "description": "Before a compaction, asks the summary to keep what a summary usually loses; after it, lists the skills loaded last with their current files, to read in full the one the work goes on with.",
+  "description": "Before a compaction, asks the summary to keep what a summary usually loses; after it, lists the skills loaded last with their current files, to read in full, before the next step, the ones the work in hand uses.",
   "hooks": {
     "PreCompact": [
       {
