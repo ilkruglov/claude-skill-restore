@@ -472,9 +472,10 @@ def test_the_hooks_are_registered_and_the_versions_agree() -> None:
     assert set(hooks) == {"PreCompact", "SessionStart"}
     assert [group.get("matcher") for group in hooks["PreCompact"]] == [None]  # manual and automatic alike
     assert [group.get("matcher") for group in hooks["SessionStart"]] == ["compact"]  # a resume keeps its history
-    command = {"type": "command", "command": 'python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/restore.py"', "timeout": 10}
-    for group in (*hooks["PreCompact"], *hooks["SessionStart"]):
-        assert group["hooks"] == [command]
+    command = {"type": "command", "command": 'python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/restore.py"'}
+    # after a compaction the hook reads the whole log: 1.7 GB took it 3 seconds, on a busy machine up to 10
+    for event, seconds in (("PreCompact", 10), ("SessionStart", 60)):
+        assert hooks[event][0]["hooks"] == [{**command, "timeout": seconds}]
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     # Claude Code refuses a third party's plugin whose name starts with "claude-"; a marketplace may carry it.
